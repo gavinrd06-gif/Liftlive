@@ -1,0 +1,58 @@
+import { Plan } from '@/types';
+
+export const PLANS: Plan[] = [
+  {
+    id: 'essential',
+    name: 'Essential',
+    monthlyPrice: 100,
+    annualPrice: 80,
+    appointmentsPerMonth: 2,
+    includesCoaching: false,
+    features: [
+      '2 appointments per month',
+      'Online booking access',
+      'Appointment reminders',
+      'Basic health tracking',
+      'Email support',
+    ],
+    stripeMonthlyPriceId: process.env.EXPO_PUBLIC_STRIPE_ESSENTIAL_MONTHLY ?? 'price_essential_monthly',
+    stripeAnnualPriceId: process.env.EXPO_PUBLIC_STRIPE_ESSENTIAL_ANNUAL ?? 'price_essential_annual',
+  },
+  {
+    id: 'standard',
+    name: 'Standard',
+    monthlyPrice: 175,
+    annualPrice: 140,
+    appointmentsPerMonth: 4,
+    includesCoaching: false,
+    features: [
+      '4 appointments per month',
+      'Online booking access',
+      'Priority scheduling',
+      'Health progress reports',
+      'Appointment reminders',
+      'Priority email support',
+    ],
+    stripeMonthlyPriceId: process.env.EXPO_PUBLIC_STRIPE_STANDARD_MONTHLY ?? 'price_standard_monthly',
+    stripeAnnualPriceId: process.env.EXPO_PUBLIC_STRIPE_STANDARD_ANNUAL ?? 'price_standard_annual',
+    highlighted: true,
+  },
+  {
+    id: 'premium',
+    name: 'Premium',
+    monthlyPrice: 250,
+    annualPrice: 200,
+    appointmentsPerMonth: 'unlimited',
+    includesCoaching: true,
+    features: [
+      'Unlimited appointments',
+      'AI health coaching access',
+      'Priority scheduling',
+      'Comprehensive health reports',
+      'Direct messaging with Dr. Tonymon',
+      'Personalized wellness plan',
+    ],
+    stripeMonthlyPriceId: process.env.EXPO_PUBLIC_STRIPE_PREMIUM_MONTHLY ?? 'price_premium_monthly',
+    stripeAnnualPriceId: process.env.EXPO_PUBLIC_STRIPE_PREMIUM_ANNUAL ?? 'price_premium_annual',
+  },
+];
